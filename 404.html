@@ -32,11 +32,11 @@ footer{margin-top:40px;border-top:2px solid var(--linea);padding:20px 0;font-siz
 <main class="ancho">
 <h1>No encontramos esa página</h1>
 <p>Puede que la dirección tenga alguna letra de más o de menos. Estos son los cuadernillos de regalo, por curso:</p>
-<div class="otros"><a href="/regalo/3-primaria.html">3.º de Primaria</a><a href="/regalo/4-primaria.html">4.º de Primaria</a><a href="/regalo/5-primaria.html">5.º de Primaria</a><a href="/regalo/6-primaria.html">6.º de Primaria</a><a href="/regalo/1-eso.html">1.º de ESO</a><a href="/regalo/2-eso.html">2.º de ESO</a></div>
+<div class="otros"><a href="/regalo/1-primaria.html">1.º de Primaria</a><a href="/regalo/2-primaria.html">2.º de Primaria</a><a href="/regalo/3-primaria.html">3.º de Primaria</a><a href="/regalo/4-primaria.html">4.º de Primaria</a><a href="/regalo/5-primaria.html">5.º de Primaria</a><a href="/regalo/6-primaria.html">6.º de Primaria</a><a href="/regalo/1-eso.html">1.º de ESO</a><a href="/regalo/2-eso.html">2.º de ESO</a></div>
 <p><a class="btn" href="/regalo/">Ver todos los cuadernillos</a><a class="btn btn--claro" href="/">Ir al inicio</a></p>
 <script>
 (function () {
-  var cursos = ["3-primaria", "4-primaria", "5-primaria", "6-primaria", "1-eso", "2-eso"];
+  var cursos = ["1-primaria", "2-primaria", "3-primaria", "4-primaria", "5-primaria", "6-primaria", "1-eso", "2-eso"];
   var q = decodeURIComponent(location.pathname).toLowerCase().replace(/\/+$/, "").replace(/\.html$/, "").replace(/[^a-z0-9\/]/g, "");
   var m = q.match(/^\/regalo\/([1-6])(primaria|eso)$/);
   var resto = location.search + location.hash;

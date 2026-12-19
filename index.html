@@ -654,7 +654,7 @@ footer .col2{max-width:260px}
               <option value="otro">Otra cosa</option>
             </select></div>
           <div class="campo"><label for="cMensaje">Tu mensaje</label><textarea id="cMensaje" name="mensaje" rows="4" required aria-required="true"></textarea></div>
-          <div class="trampa" aria-hidden="true"><label>No rellenar<input type="text" id="cWeb" name="web" tabindex="-1" autocomplete="off"></label></div>
+          <div class="trampa" aria-hidden="true"><label>No rellenar<input type="text" id="cWeb" name="nx_zq7_vacio" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label></div>
           <div class="casilla"><input type="checkbox" id="cAcepto" name="acepto" required aria-required="true">
             <label for="cAcepto" class="mini" style="margin:0">He leído la <a href="legal/privacidad.html">política de privacidad</a> y acepto que usen mis datos para contestarme.</label></div>
           <p class="aviso-error" id="cError" role="alert" hidden></p>
@@ -1039,6 +1039,7 @@ document.getElementById('repetir').addEventListener('click', function (ev) { ev.
 /* ============================================================ el formulario de contacto */
 (function () {
   var f = document.getElementById('formContacto');
+  var ABIERTO = Date.now();   // F.076: el programa de Google mira el señuelo y que no se rellene en menos de 3 s
   if (!f) { return; }
   var err = document.getElementById('cError'), est = document.getElementById('cEstado'), btn = document.getElementById('cEnviar');
   function v(id) { return (document.getElementById(id).value || '').trim(); }
@@ -1069,7 +1070,7 @@ document.getElementById('repetir').addEventListener('click', function (ev) { ev.
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         tipo: 'contacto', sesion: 'C' + SESION, canal: 'contacto', completo: true, consentimiento: true,
-        correo: d.correo, nombre: d.nombre, perfil: d.perfil, mensaje: d.mensaje,
+        correo: d.correo, nombre: d.nombre, perfil: d.perfil, mensaje: d.mensaje, web: v('cWeb'), ms: Date.now() - ABIERTO,
         filas: [['Tipo', 'contacto'], ['Nombre', d.nombre], ['Perfil', PERFILES[d.perfil] || d.perfil], ['Mensaje', d.mensaje]]
       })
     }).then(function () {
